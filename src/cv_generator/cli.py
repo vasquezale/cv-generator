@@ -34,7 +34,18 @@ from cv_generator.package_validator import (
     PackageValidationOptions,
     validate_application_package,
 )
+from cv_generator.package_builder import PackageBuildError, build_profile_pack
+from cv_generator.package_initializer import (
+    PackageInitializationError,
+    initialize_profile_pack,
+)
+from cv_generator.package_status import check_profile_pack
 from cv_generator.pdf_compiler import compile_latex_pdf
+from cv_generator.plan_approval import (
+    PlanApprovalError,
+    approve_plan_file,
+    summarize_plan_for_review,
+)
 from cv_generator.schemas import BulletPolicy, ValidationReport
 from cv_generator.validators import (
     validate_cv_plan,
@@ -61,7 +72,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         JDIntakeError,
         LatexRenderError,
         LoaderError,
+        PackageBuildError,
+        PackageInitializationError,
         PackageValidationError,
+        PlanApprovalError,
         ValidationError,
     ) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -84,6 +98,7 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_intake_and_planning_parsers(subparsers)
     _add_export_and_assembly_parsers(subparsers)
     _add_delivery_parsers(subparsers)
+    _add_agent_workflow_parsers(subparsers)
 
     return parser
 
@@ -224,6 +239,57 @@ def _add_delivery_parsers(subparsers: argparse._SubParsersAction) -> None:
     validate_package_parser.set_defaults(handler=_handle_validate_package)
 
 
+def _add_agent_workflow_parsers(subparsers: argparse._SubParsersAction) -> None:
+    init_pack_parser = subparsers.add_parser(
+        "init-pack",
+        help="Create a private editable profile pack from the public template.",
+    )
+    init_pack_parser.add_argument("package_name")
+    init_pack_parser.add_argument("--destination-root", type=Path, default=Path("data/private"))
+    init_pack_parser.add_argument(
+        "--template",
+        type=Path,
+        default=Path("templates/profile_pack_template"),
+    )
+    init_pack_parser.set_defaults(handler=_handle_init_pack)
+
+    check_pack_parser = subparsers.add_parser(
+        "check-pack",
+        help="Check profile-pack progress without requiring a complete PDF delivery yet.",
+    )
+    check_pack_parser.add_argument("package_dir", type=Path)
+    check_pack_parser.add_argument("--bullet-policy", type=Path)
+    check_pack_parser.set_defaults(handler=_handle_check_pack)
+
+    approve_plan_parser = subparsers.add_parser(
+        "approve-plan",
+        help="Review a CVPlan summary and write a durable approval artifact.",
+    )
+    approve_plan_parser.add_argument("package_dir", type=Path)
+    approve_plan_parser.add_argument("--reviewed-by", default="Human reviewer")
+    approve_plan_parser.add_argument("--notes", default="")
+    approve_plan_parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="Approve without an interactive confirmation prompt.",
+    )
+    approve_plan_parser.set_defaults(handler=_handle_approve_plan)
+
+    build_pack_parser = subparsers.add_parser(
+        "build-pack",
+        help="Build draft_cv.yaml, cv.tex, cv.pdf, and validation_report.yaml.",
+    )
+    build_pack_parser.add_argument("package_dir", type=Path)
+    build_pack_parser.add_argument("--bullet-policy", type=Path)
+    build_pack_parser.add_argument(
+        "--template",
+        type=Path,
+        default=Path("templates/latex/harvard_cv.tex"),
+    )
+    build_pack_parser.add_argument("--xelatex", default="xelatex")
+    build_pack_parser.set_defaults(handler=_handle_build_pack)
+
+
 def _handle_validate_profile(args: argparse.Namespace) -> ValidationReport:
     profile = load_profile_data(args.profile_path)
     return validate_profile(profile)
@@ -341,6 +407,41 @@ def _handle_validate_package(args: argparse.Namespace) -> ValidationReport:
     )
     _write_report_if_requested(report, args.output)
     return report
+
+
+def _handle_init_pack(args: argparse.Namespace) -> None:
+    destination = initialize_profile_pack(
+        args.package_name,
+        destination_root=args.destination_root,
+        template_dir=args.template,
+    )
+    print(f"created: {destination}")
+    print("next: edit profile.yaml and jd_analysis.yaml, then run cvgen check-pack.")
+
+
+def _handle_check_pack(args: argparse.Namespace) -> ValidationReport:
+    return check_profile_pack(args.package_dir, args.bullet_policy)
+
+
+def _handle_approve_plan(args: argparse.Namespace) -> None:
+    plan_path = args.package_dir / "cv_plan.yaml"
+    plan = load_cv_plan(plan_path)
+    print(summarize_plan_for_review(plan))
+    if not args.yes:
+        answer = input("Approve this CV plan? [y/N] ").strip().lower()
+        if answer not in {"y", "yes"}:
+            raise PlanApprovalError("Plan approval cancelled.")
+    approve_plan_file(plan_path, reviewed_by=args.reviewed_by, approval_notes=args.notes)
+    print(f"approved: {plan_path}")
+
+
+def _handle_build_pack(args: argparse.Namespace) -> ValidationReport:
+    return build_profile_pack(
+        args.package_dir,
+        bullet_policy_path=args.bullet_policy,
+        template_path=args.template,
+        xelatex_path=args.xelatex,
+    )
 
 
 def _print_report(report: ValidationReport) -> None:

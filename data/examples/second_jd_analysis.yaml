@@ -1,0 +1,113 @@
+source:
+  source_type: text
+  source_path: null
+  original_filename: fictional_embedded_validation_jd.txt
+  file_sha256: null
+  extracted_text: |
+    Fictional Devices CR is hiring an Embedded Validation Intern in Heredia, Costa Rica.
+    The role requires C, Python, test automation, and technical documentation.
+    Responsibilities include running validation tests, reviewing serial logs, and documenting reproducible issues.
+    Experience with oscilloscopes is preferred.
+    Candidates should be enrolled in Computer Engineering, Electrical Engineering, or a related program.
+    English proficiency is required.
+  page_count: null
+  extracted_at_utc: "2026-06-15T00:00:00+00:00"
+  extraction_warnings: []
+job:
+  company: Fictional Devices CR
+  role_title: Embedded Validation Intern
+  url: null
+  location: Heredia, Costa Rica
+  modality: hybrid
+  country_context: Costa Rica
+classification:
+  seniority: internship
+  suggested_track: embedded_validation
+  confidence: 0.88
+requirements:
+  must_have_skills:
+    - C
+    - Python
+    - test automation
+    - technical documentation
+  nice_to_have_skills:
+    - oscilloscopes
+  responsibilities:
+    - running validation tests
+    - reviewing serial logs
+    - documenting reproducible issues
+  tools_explicitly_mentioned:
+    - C
+    - Python
+    - oscilloscopes
+  education_requirements:
+    - enrolled in Computer Engineering, Electrical Engineering, or a related program
+  language_requirements:
+    - English proficiency
+  location_constraints:
+    - Heredia, Costa Rica
+fit_signals:
+  strong_matches:
+    - C, Python, test automation, and documentation align with the candidate project.
+  partial_matches:
+    - Oscilloscope experience is preferred but not evidenced in the profile.
+  gaps:
+    - Oscilloscope experience is not supported by the current profile.
+  red_flags: []
+source_spans:
+  - field: requirements.must_have_skills
+    item: C
+    quote: The role requires C, Python, test automation, and technical documentation.
+    source: job_description
+  - field: requirements.must_have_skills
+    item: Python
+    quote: The role requires C, Python, test automation, and technical documentation.
+    source: job_description
+  - field: requirements.must_have_skills
+    item: test automation
+    quote: The role requires C, Python, test automation, and technical documentation.
+    source: job_description
+  - field: requirements.must_have_skills
+    item: technical documentation
+    quote: The role requires C, Python, test automation, and technical documentation.
+    source: job_description
+  - field: requirements.nice_to_have_skills
+    item: oscilloscopes
+    quote: Experience with oscilloscopes is preferred.
+    source: job_description
+  - field: requirements.responsibilities
+    item: running validation tests
+    quote: Responsibilities include running validation tests, reviewing serial logs, and documenting reproducible issues.
+    source: job_description
+  - field: requirements.responsibilities
+    item: reviewing serial logs
+    quote: Responsibilities include running validation tests, reviewing serial logs, and documenting reproducible issues.
+    source: job_description
+  - field: requirements.responsibilities
+    item: documenting reproducible issues
+    quote: Responsibilities include running validation tests, reviewing serial logs, and documenting reproducible issues.
+    source: job_description
+  - field: requirements.tools_explicitly_mentioned
+    item: C
+    quote: The role requires C, Python, test automation, and technical documentation.
+    source: job_description
+  - field: requirements.tools_explicitly_mentioned
+    item: Python
+    quote: The role requires C, Python, test automation, and technical documentation.
+    source: job_description
+  - field: requirements.tools_explicitly_mentioned
+    item: oscilloscopes
+    quote: Experience with oscilloscopes is preferred.
+    source: job_description
+  - field: requirements.education_requirements
+    item: enrolled in Computer Engineering, Electrical Engineering, or a related program
+    quote: Candidates should be enrolled in Computer Engineering, Electrical Engineering, or a related program.
+    source: job_description
+  - field: requirements.language_requirements
+    item: English proficiency
+    quote: English proficiency is required.
+    source: job_description
+  - field: requirements.location_constraints
+    item: Heredia, Costa Rica
+    quote: Fictional Devices CR is hiring an Embedded Validation Intern in Heredia, Costa Rica.
+    source: job_description

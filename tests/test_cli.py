@@ -1,6 +1,7 @@
 """Tests for the command-line interface."""
 
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -363,6 +364,170 @@ def test_cli_validate_package_compiles_and_writes_report(tmp_path, capsys):
     assert "status: pass" in captured.out
     assert report["status"] == "pass"
     assert (package_dir / "cv.pdf").exists()
+
+
+def test_cli_init_pack_creates_private_template_copy(tmp_path, capsys):
+    destination_root = tmp_path / "private"
+
+    exit_code = main(
+        [
+            "init-pack",
+            "sam_devices_validation",
+            "--destination-root",
+            str(destination_root),
+        ]
+    )
+
+    captured = capsys.readouterr()
+    package_dir = destination_root / "sam_devices_validation"
+    assert exit_code == 0
+    assert "created:" in captured.out
+    assert (package_dir / "profile.yaml").exists()
+    assert (package_dir / "jd_analysis.yaml").exists()
+
+
+def test_cli_init_pack_blocks_existing_package(tmp_path, capsys):
+    destination_root = tmp_path / "private"
+    main(["init-pack", "existing_pack", "--destination-root", str(destination_root)])
+
+    exit_code = main(["init-pack", "existing_pack", "--destination-root", str(destination_root)])
+
+    captured = capsys.readouterr()
+    assert exit_code == 2
+    assert "already exists" in captured.err
+
+
+def test_cli_check_pack_reports_partial_package_without_failure(tmp_path, capsys):
+    package_dir = tmp_path / "partial_package"
+    package_dir.mkdir()
+    shutil.copy("data/examples/fictional_profile.yaml", package_dir / "profile.yaml")
+    shutil.copy("data/examples/fictional_jd_analysis.yaml", package_dir / "jd_analysis.yaml")
+    shutil.copy("data/examples/fictional_cv_plan.yaml", package_dir / "cv_plan.yaml")
+
+    exit_code = main(
+        [
+            "check-pack",
+            str(package_dir),
+            "--bullet-policy",
+            "config/bullet_policy.yaml",
+        ]
+    )
+
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "status: needs_human_review" in captured.out
+    assert "draft_bullets.yaml" in captured.out
+    assert "cv.pdf" in captured.out
+
+
+def test_cli_approve_plan_writes_durable_approval(tmp_path, capsys):
+    package_dir = tmp_path / "approval_package"
+    package_dir.mkdir()
+    shutil.copy("data/examples/fictional_cv_plan.yaml", package_dir / "cv_plan.yaml")
+    plan_data = yaml.safe_load((package_dir / "cv_plan.yaml").read_text(encoding="utf-8"))
+    plan_data["human_review_required"] = True
+    plan_data.pop("approval", None)
+    (package_dir / "cv_plan.yaml").write_text(
+        yaml.safe_dump(plan_data, sort_keys=False),
+        encoding="utf-8",
+    )
+
+    exit_code = main(
+        [
+            "approve-plan",
+            str(package_dir),
+            "--reviewed-by",
+            "Test Reviewer",
+            "--notes",
+            "Reviewed in test.",
+            "--yes",
+        ]
+    )
+
+    captured = capsys.readouterr()
+    approved = yaml.safe_load((package_dir / "cv_plan.yaml").read_text(encoding="utf-8"))
+    assert exit_code == 0
+    assert "approved:" in captured.out
+    assert approved["approval"]["reviewed_by"] == "Test Reviewer"
+    assert approved["approval"]["decision"] == "approved"
+    assert approved["approval"]["approval_notes"] == "Reviewed in test."
+
+
+def test_cli_build_pack_writes_delivery_artifacts(tmp_path, capsys):
+    package_dir = _copy_example_package(
+        tmp_path / "build_package",
+        profile="fictional_profile.yaml",
+        jd_analysis="fictional_jd_analysis.yaml",
+        cv_plan="fictional_cv_plan.yaml",
+        draft_bullets="fictional_draft_bullets.yaml",
+    )
+    fake_xelatex = _write_fake_xelatex(tmp_path / "fake_xelatex.py")
+
+    exit_code = main(
+        [
+            "build-pack",
+            str(package_dir),
+            "--bullet-policy",
+            "config/bullet_policy.yaml",
+            "--xelatex",
+            str(fake_xelatex),
+        ]
+    )
+
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert "status: pass" in captured.out
+    assert (package_dir / "draft_cv.yaml").exists()
+    assert (package_dir / "cv.tex").exists()
+    assert (package_dir / "cv.pdf").exists()
+    assert (package_dir / "validation_report.yaml").exists()
+
+
+def test_cli_second_fictional_profile_validates_end_to_end(capsys):
+    cases = [
+        ["validate-profile", "data/examples/second_profile.yaml"],
+        ["validate-jd-analysis", "data/examples/second_jd_analysis.yaml"],
+        [
+            "validate-plan",
+            "data/examples/second_profile.yaml",
+            "data/examples/second_cv_plan.yaml",
+            "--bullet-policy",
+            "config/bullet_policy.yaml",
+        ],
+        [
+            "validate-draft-bullets",
+            "data/examples/second_profile.yaml",
+            "data/examples/second_cv_plan.yaml",
+            "data/examples/second_draft_bullets.yaml",
+            "--bullet-policy",
+            "config/bullet_policy.yaml",
+        ],
+    ]
+
+    for args in cases:
+        assert main(args) == 0
+
+    captured = capsys.readouterr()
+    assert "status: pass" in captured.out
+
+
+def _copy_example_package(
+    package_dir: Path,
+    *,
+    profile: str,
+    jd_analysis: str,
+    cv_plan: str,
+    draft_bullets: str,
+) -> Path:
+    package_dir.mkdir()
+    for source_name, target_name in {
+        profile: "profile.yaml",
+        jd_analysis: "jd_analysis.yaml",
+        cv_plan: "cv_plan.yaml",
+        draft_bullets: "draft_bullets.yaml",
+    }.items():
+        shutil.copy(Path("data/examples") / source_name, package_dir / target_name)
+    return package_dir
 
 
 def _write_fake_xelatex(path: Path) -> Path:

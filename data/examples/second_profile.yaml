@@ -1,0 +1,114 @@
+candidate:
+  full_name: "Sam Chen"
+  location: "Heredia, Costa Rica"
+  email: "sam@example.com"
+  phone: "+506 1111-1111"
+  linkedin: "https://www.linkedin.com/in/example-sam"
+  github: "https://github.com/example-sam"
+  portfolio: null
+
+preferences:
+  section_order:
+    - education
+    - projects
+    - experience
+    - skills
+    - languages
+  template_style: harvard
+  default_language: en
+  allow_two_pages: true
+  max_pages: 2
+  include_summary_by_default: false
+  include_target_role_by_default: false
+  skills_layout: grouped
+
+education:
+  - id: edu_una
+    institution: "Fictional Technical University"
+    program: "B.S. in Computer Engineering"
+    location: "Costa Rica"
+    start_date: "2022"
+    expected_end_date: "2027"
+    status: "in_progress"
+    display_date: "2022-Expected graduation: 2027"
+    evidence_refs:
+      - "transcript:fictional_sam"
+
+experience:
+  - id: exp_peer_tutor
+    organization: "Computer Engineering Tutoring Center"
+    role: "Peer Tutor"
+    location: "Costa Rica"
+    start_date: "2025"
+    end_date: "2025"
+    display_date: "Jan 2025-Dec 2025"
+    bullets_source:
+      - "Explained introductory programming and debugging concepts to first-year students."
+    relevant_tracks:
+      - embedded_validation
+      - software_testing
+    evidence_refs:
+      - "reference:fictional_tutoring_center"
+
+projects:
+  - id: proj_microcontroller_logger
+    name: "Microcontroller Test Logger"
+    context: academic
+    team_context: "Academic team project with documented responsibility for test logging and serial-data review."
+    display_title: "Microcontroller Test Logging Workflow"
+    display_context: "Academic validation project"
+    display_tools:
+      - "C"
+      - "Python"
+      - "serial logging"
+      - "test documentation"
+    allowed_claims:
+      - "Built a microcontroller test logger to capture serial output during lab validation runs."
+      - "Used Python scripts to summarize captured logs and flag repeated test failures."
+      - "Documented setup steps and expected test outputs for repeatable lab reviews."
+    forbidden_claims:
+      - "Designed a production-grade embedded validation platform."
+      - "Owned all firmware design decisions individually."
+    evidence_refs:
+      - "repo:fictional_microcontroller_logger"
+      - "report:fictional_validation_notes"
+    relevant_tracks:
+      - embedded_validation
+      - software_testing
+    skills_used:
+      - c_programming
+      - python
+      - test_automation
+      - technical_documentation
+
+skills:
+  - id: c_programming
+    name: "C"
+    category: "programming"
+    evidence_refs:
+      - "repo:fictional_microcontroller_logger"
+    display_policy: if_relevant
+  - id: python
+    name: "Python"
+    category: "programming"
+    evidence_refs:
+      - "repo:fictional_microcontroller_logger"
+    display_policy: if_relevant
+  - id: test_automation
+    name: "Test automation"
+    category: "validation"
+    evidence_refs:
+      - "repo:fictional_microcontroller_logger"
+    display_policy: if_relevant
+  - id: technical_documentation
+    name: "Technical documentation"
+    category: "documentation"
+    evidence_refs:
+      - "report:fictional_validation_notes"
+    display_policy: if_relevant
+
+languages:
+  - name: "Spanish"
+    level: "Native"
+  - name: "English"
+    level: "B2"

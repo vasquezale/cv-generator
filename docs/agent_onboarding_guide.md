@@ -40,6 +40,12 @@ Start by copying:
 templates/profile_pack_template/
 ```
 
+Or use the CLI shortcut:
+
+```bash
+cvgen init-pack <package_name>
+```
+
 ## ProfileData Rules
 
 - Keep facts separate from wording.
@@ -96,6 +102,14 @@ evidence-backed.
 ## Validation Commands
 
 Run these from the repository root:
+
+```bash
+cvgen check-pack data/private/<package> --bullet-policy config/bullet_policy.yaml
+cvgen approve-plan data/private/<package> --reviewed-by "<name>"
+cvgen build-pack data/private/<package> --bullet-policy config/bullet_policy.yaml
+```
+
+Use the longer commands below when debugging a specific stage:
 
 ```bash
 cvgen validate-profile data/private/<package>/profile.yaml

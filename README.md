@@ -48,6 +48,7 @@ Fictional examples let the project test its rules without leaking personal data 
 
 ```text
 cv_generator/
+├── AGENTS.md               # Operating contract for CLI agents
 ├── demo/                   # End-to-end fictional demo
 ├── config/                 # Human-editable policies
 ├── data/
@@ -56,6 +57,7 @@ cv_generator/
 ├── docs/
 │   ├── product_spec.md
 │   └── workflow_contract.md
+├── prompts/                # Reusable prompts for external agents
 ├── src/cv_generator/       # Package source
 ├── templates/              # Profile-pack starter templates
 └── tests/                  # Unit tests and eval fixtures
@@ -81,6 +83,22 @@ data/private/<candidate_slug>_<company>_<role>/
 
 Use `templates/profile_pack_template/` as the public, sanitized starting point.
 For agent-assisted onboarding, follow `docs/agent_onboarding_guide.md`.
+
+## Agent-Friendly Workflow
+
+The recommended user-facing workflow is package-based:
+
+```bash
+cvgen init-pack <package_name>
+cvgen check-pack data/private/<package_name> --bullet-policy config/bullet_policy.yaml
+cvgen approve-plan data/private/<package_name> --reviewed-by "<name>"
+cvgen build-pack data/private/<package_name> --bullet-policy config/bullet_policy.yaml
+```
+
+Use `AGENTS.md`, `docs/agent_workflow.md`, and the files in `prompts/` when a
+CLI agent such as Gemini CLI, Codex, or Claude helps create a private profile
+pack. The low-level commands below remain available for debugging individual
+stages.
 
 ## Demo
 

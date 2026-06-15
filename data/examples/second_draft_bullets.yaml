@@ -1,0 +1,19 @@
+draft_bullets:
+  - bullet_id: "validation_logging"
+    source_id: "proj_microcontroller_logger"
+    target_section: "projects"
+    text: "Built a repeatable validation logging workflow that captured microcontroller serial output, summarized recurring failures with Python scripts, and documented expected test outputs for lab review."
+    evidence_refs:
+      - "repo:fictional_microcontroller_logger"
+      - "report:fictional_validation_notes"
+    used_claims:
+      - "Built a microcontroller test logger to capture serial output during lab validation runs."
+      - "Used Python scripts to summarize captured logs and flag repeated test failures."
+      - "Documented setup steps and expected test outputs for repeatable lab reviews."
+    used_tools:
+      - "C"
+      - "Python"
+      - "serial logging"
+    needs_review: false
+    review_notes: []
+    language: en

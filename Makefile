@@ -35,6 +35,10 @@ validate-demo:
 	$(CVGEN) validate-draft-cv data/examples/fictional_profile.yaml data/examples/fictional_cv_plan.yaml /private/tmp/cv_generator_fictional_draft_cv.yaml --draft-bullets data/examples/fictional_draft_bullets.yaml
 	$(CVGEN) render-latex /private/tmp/cv_generator_fictional_draft_cv.yaml --output /private/tmp/cv_generator_fictional_cv.tex
 	$(CVGEN) validate-latex /private/tmp/cv_generator_fictional_cv.tex --draft-cv /private/tmp/cv_generator_fictional_draft_cv.yaml
+	$(CVGEN) validate-profile data/examples/second_profile.yaml
+	$(CVGEN) validate-jd-analysis data/examples/second_jd_analysis.yaml
+	$(CVGEN) validate-plan data/examples/second_profile.yaml data/examples/second_cv_plan.yaml --bullet-policy config/bullet_policy.yaml
+	$(CVGEN) validate-draft-bullets data/examples/second_profile.yaml data/examples/second_cv_plan.yaml data/examples/second_draft_bullets.yaml --bullet-policy config/bullet_policy.yaml
 
 check-pdf:
 	$(CVGEN) assemble-draft-cv data/examples/fictional_profile.yaml data/examples/fictional_cv_plan.yaml data/examples/fictional_draft_bullets.yaml --bullet-policy config/bullet_policy.yaml --output /private/tmp/cv_generator_fictional_draft_cv.yaml

@@ -8,7 +8,9 @@ from cv_generator.schemas import CVPlan, DraftBulletSet, JDAnalysis, ProfileData
 
 def test_style_contract_files_exist():
     required_paths = [
+        Path("AGENTS.md"),
         Path("docs/cv_style_guide.md"),
+        Path("docs/agent_workflow.md"),
         Path("config/alignment_aliases.yaml"),
         Path("config/bullet_policy.yaml"),
         Path("config/layout_policy.yaml"),
@@ -20,6 +22,11 @@ def test_style_contract_files_exist():
         Path("templates/profile_pack_template/jd_analysis.yaml"),
         Path("templates/profile_pack_template/cv_plan.yaml"),
         Path("templates/profile_pack_template/draft_bullets.yaml"),
+        Path("prompts/analyze_job_description.md"),
+        Path("prompts/create_profile_pack.md"),
+        Path("prompts/draft_bullets.md"),
+        Path("prompts/fix_validation_errors.md"),
+        Path("prompts/interview_candidate.md"),
         Path("Makefile"),
     ]
 
@@ -60,3 +67,14 @@ def test_profile_pack_template_files_match_public_contracts():
     JDAnalysis.model_validate(load_yaml_mapping(template_dir / "jd_analysis.yaml"))
     CVPlan.model_validate(load_yaml_mapping(template_dir / "cv_plan.yaml"))
     DraftBulletSet.model_validate(load_yaml_mapping(template_dir / "draft_bullets.yaml"))
+
+
+def test_second_fictional_profile_files_match_public_contracts():
+    ProfileData.model_validate(load_yaml_mapping(Path("data/examples/second_profile.yaml")))
+    JDAnalysis.model_validate(
+        load_yaml_mapping(Path("data/examples/second_jd_analysis.yaml"))
+    )
+    CVPlan.model_validate(load_yaml_mapping(Path("data/examples/second_cv_plan.yaml")))
+    DraftBulletSet.model_validate(
+        load_yaml_mapping(Path("data/examples/second_draft_bullets.yaml"))
+    )
