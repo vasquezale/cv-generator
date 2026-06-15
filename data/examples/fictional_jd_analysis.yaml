@@ -1,0 +1,107 @@
+source:
+  source_type: text
+  source_path: demo/fictional_jd.md
+  original_filename: fictional_jd.md
+  file_sha256: null
+  extracted_text: |
+    Fictional Analytics CR is hiring a Data Analytics Intern in San Jose, Costa Rica.
+    The role requires Python, SQL, and dashboard reporting.
+    Experience with Power BI is preferred.
+    Responsibilities include cleaning datasets, building recurring reports, and communicating findings to non-technical stakeholders.
+    Candidates should be enrolled in Electrical Engineering, Computer Engineering, Data Science, or a related program.
+    English proficiency is required.
+  page_count: null
+  extracted_at_utc: "2026-06-14T00:00:00+00:00"
+  extraction_warnings: []
+job:
+  company: Fictional Analytics CR
+  role_title: Data Analytics Intern
+  url: null
+  location: San Jose, Costa Rica
+  modality: hybrid
+  country_context: Costa Rica
+classification:
+  seniority: internship
+  suggested_track: data_analytics
+  confidence: 0.86
+requirements:
+  must_have_skills:
+    - Python
+    - SQL
+    - dashboard reporting
+  nice_to_have_skills:
+    - Power BI
+  responsibilities:
+    - cleaning datasets
+    - building recurring reports
+    - communicating findings to non-technical stakeholders
+  tools_explicitly_mentioned:
+    - Python
+    - SQL
+    - Power BI
+  education_requirements:
+    - enrolled in Electrical Engineering, Computer Engineering, Data Science, or a related program
+  language_requirements:
+    - English proficiency
+  location_constraints:
+    - San Jose, Costa Rica
+fit_signals:
+  strong_matches:
+    - Python and reporting are central to the role.
+  partial_matches:
+    - Power BI is preferred rather than mandatory.
+  gaps: []
+  red_flags: []
+source_spans:
+  - field: requirements.must_have_skills
+    item: Python
+    quote: The role requires Python, SQL, and dashboard reporting.
+    source: job_description
+  - field: requirements.must_have_skills
+    item: SQL
+    quote: The role requires Python, SQL, and dashboard reporting.
+    source: job_description
+  - field: requirements.must_have_skills
+    item: dashboard reporting
+    quote: The role requires Python, SQL, and dashboard reporting.
+    source: job_description
+  - field: requirements.nice_to_have_skills
+    item: Power BI
+    quote: Experience with Power BI is preferred.
+    source: job_description
+  - field: requirements.responsibilities
+    item: cleaning datasets
+    quote: Responsibilities include cleaning datasets, building recurring reports, and communicating findings to non-technical stakeholders.
+    source: job_description
+  - field: requirements.responsibilities
+    item: building recurring reports
+    quote: Responsibilities include cleaning datasets, building recurring reports, and communicating findings to non-technical stakeholders.
+    source: job_description
+  - field: requirements.responsibilities
+    item: communicating findings to non-technical stakeholders
+    quote: Responsibilities include cleaning datasets, building recurring reports, and communicating findings to non-technical stakeholders.
+    source: job_description
+  - field: requirements.tools_explicitly_mentioned
+    item: Python
+    quote: The role requires Python, SQL, and dashboard reporting.
+    source: job_description
+  - field: requirements.tools_explicitly_mentioned
+    item: SQL
+    quote: The role requires Python, SQL, and dashboard reporting.
+    source: job_description
+  - field: requirements.tools_explicitly_mentioned
+    item: Power BI
+    quote: Experience with Power BI is preferred.
+    source: job_description
+  - field: requirements.education_requirements
+    item: enrolled in Electrical Engineering, Computer Engineering, Data Science, or a related program
+    quote: Candidates should be enrolled in Electrical Engineering, Computer Engineering, Data Science, or a related program.
+    source: job_description
+  - field: requirements.language_requirements
+    item: English proficiency
+    quote: English proficiency is required.
+    source: job_description
+  - field: requirements.location_constraints
+    item: San Jose, Costa Rica
+    quote: Fictional Analytics CR is hiring a Data Analytics Intern in San Jose, Costa Rica.
+    source: job_description

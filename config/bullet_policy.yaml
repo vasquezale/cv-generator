@@ -1,0 +1,76 @@
+forbidden_weak_verbs:
+  - helped
+  - contributed
+  - assisted
+  - participated
+  - supported
+  - incorporated
+  - helped with
+  - worked on
+  - aporté
+  - aporte
+  - ayudé
+  - ayude
+  - colaboré
+  - colabore
+  - participé
+  - participe
+  - incorporé
+  - incorpore
+preferred_action_verbs:
+  - built
+  - developed
+  - implemented
+  - designed
+  - automated
+  - validated
+  - analyzed
+  - measured
+  - tested
+  - documented
+  - integrated
+  - optimized
+  - created
+  - cleaned
+  - summarized
+  - evaluated
+  - separated
+  - prioritized
+  - tutored
+  - guided
+  - performed
+  - interpreted
+  - construí
+  - construi
+  - desarrollé
+  - desarrolle
+  - implementé
+  - implemente
+  - diseñé
+  - disene
+  - automaticé
+  - automatice
+  - validé
+  - valide
+  - analicé
+  - analice
+  - medí
+  - medi
+  - probé
+  - probe
+  - documenté
+  - documente
+  - integré
+  - integre
+  - optimicé
+  - optimice
+required_spec_fields:
+  - action
+  - recruiter_value
+  - technical_detail
+  - source_claims
+  - recruiter_context
+  - technical_context
+  - evidence_refs
+warning_when_missing:
+  - validation_or_result

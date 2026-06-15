@@ -1,0 +1,108 @@
+candidate:
+  full_name: "Candidate Name"
+  location: "San Jose, Costa Rica"
+  email: "candidate@example.com"
+  phone: "+506 0000-0000"
+  linkedin: "https://www.linkedin.com/in/example"
+  linkedin_label: "linkedin.com/in/example"
+  github: "https://github.com/example"
+  github_label: "github.com/example"
+  portfolio: null
+  portfolio_label: null
+
+preferences:
+  section_order:
+    - education
+    - projects
+    - experience
+    - skills
+    - languages
+  template_style: harvard
+  default_language: en
+  allow_two_pages: true
+  max_pages: 2
+  include_summary_by_default: false
+  include_target_role_by_default: false
+  skills_layout: grouped
+
+education:
+  - id: edu_primary_degree
+    institution: "Institution Name"
+    program: "Degree or Certificate Name"
+    location: "Costa Rica"
+    start_date: "2022"
+    expected_end_date: "Expected graduation: 2027"
+    status: "in_progress"
+    display_date: "2022 -- Expected graduation: 2027"
+    evidence_refs:
+      - "transcript:private_reference"
+
+experience:
+  - id: exp_relevant_role
+    organization: "Organization Name"
+    display_organization: "ORGANIZATION NAME"
+    role: "Role Title"
+    location: "Costa Rica"
+    display_location: "Costa Rica"
+    start_date: "Jan 2025"
+    end_date: "Jun 2025"
+    display_date: "Jan 2025 -- Jun 2025"
+    bullets_source:
+      - "Describe a defensible responsibility, deliverable, or technical task."
+    relevant_tracks:
+      - target_track
+    evidence_refs:
+      - "reference:private_reference"
+
+projects:
+  - id: proj_relevant_project
+    name: "Internal Project Name"
+    display_title: "Descriptive Project Title for Recruiters"
+    display_context: "Academic, personal, portfolio, or professional context"
+    display_tools:
+      - "Python"
+      - "documentation"
+      - "validation"
+    context: "academic"
+    team_context: "Team or individual context, with ownership limits if needed."
+    allowed_claims:
+      - "Built a documented project artifact that solved a specific problem using supported tools."
+      - "Validated or reviewed the project output using a defensible method."
+    forbidden_claims:
+      - "Deployed a production system."
+      - "Owned the full project individually."
+      - "Achieved unverified business or clinical outcomes."
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+    relevant_tracks:
+      - target_track
+    skills_used:
+      - python
+      - documentation
+      - validation
+
+skills:
+  - id: python
+    name: "Python"
+    category: "Technical skills"
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+    display_policy: if_relevant
+  - id: documentation
+    name: "Technical documentation"
+    category: "Technical skills"
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+    display_policy: if_relevant
+  - id: validation
+    name: "Testing and validation"
+    category: "Technical skills"
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+    display_policy: if_relevant
+
+languages:
+  - name: "Spanish"
+    level: "Native"
+  - name: "English"
+    level: "B2"

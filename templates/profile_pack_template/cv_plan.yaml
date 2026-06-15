@@ -1,0 +1,88 @@
+company: "Example Company"
+role_title: "Example Internship"
+selected_track: "target_track"
+target_language: en
+template_style: harvard
+section_order:
+  - education
+  - projects
+  - experience
+  - skills
+  - languages
+include_summary: false
+include_target_role: false
+
+selected_projects:
+  - project_id: "proj_relevant_project"
+    reason: "The project has evidence-backed alignment with the JD."
+    jd_alignment:
+      - "Python"
+      - "documentation"
+    risk_notes:
+      - "Do not imply production deployment or ownership beyond evidence."
+
+omitted_projects: []
+
+included_experience:
+  - experience_id: "exp_relevant_role"
+    depth: "reduced"
+    reason: "Useful supporting evidence for communication and delivery discipline."
+
+included_skills:
+  - skill_id: "python"
+    reason: "required_by_jd"
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+  - skill_id: "documentation"
+    reason: "preferred_by_jd"
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+  - skill_id: "validation"
+    reason: "central_to_selected_project"
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+
+blocked_skills:
+  - skill_name: "production deployment"
+    reason: "unsupported"
+
+bullet_specs:
+  - bullet_id: "project_main"
+    target_section: "projects"
+    source_id: "proj_relevant_project"
+    action: "Built"
+    recruiter_value: "a documented technical project artifact aligned with the role"
+    technical_detail: "using Python, documentation, and validation checks"
+    tools_or_methods:
+      - "Python"
+      - "Technical documentation"
+      - "Testing and validation"
+    validation_or_result: "kept project claims tied to evidence and reviewable outputs"
+    source_claims:
+      - "Built a documented project artifact that solved a specific problem using supported tools."
+      - "Validated or reviewed the project output using a defensible method."
+    recruiter_context: "Show relevant project value without overstating experience."
+    technical_context: "Keep the claim defensible for technical interview follow-up."
+    quality_notes:
+      - "Avoid unsupported metrics."
+      - "Avoid production deployment claims."
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+    inflation_risk: "low"
+    notes_for_writer: "Use one concise bullet that balances role value and technical detail."
+
+bold_keywords:
+  - "Python"
+  - "technical project"
+  - "validation"
+
+human_review_required: true
+approval:
+  reviewed_by: "Reviewer Name"
+  reviewed_at: "2026-06-14T00:00:00Z"
+  decision: "approved"
+  approved_warnings:
+    - "Example approval. Replace with real reviewed warnings."
+  approval_notes: "Selected projects, blocked skills, warnings, and bullet specs reviewed."
+warnings:
+  - "Template warning: replace this plan with a real reviewed plan before use."

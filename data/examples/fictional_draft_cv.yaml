@@ -1,0 +1,63 @@
+company: "Fictional Analytics CR"
+role_title: "Data Analytics Intern"
+target_language: "en"
+template_style: "harvard"
+section_order:
+  - "education"
+  - "projects"
+  - "experience"
+  - "skills"
+  - "languages"
+include_summary: false
+include_target_role: false
+candidate:
+  full_name: "Jordan Rivera"
+  location: "San Jose, Costa Rica"
+  email: "jordan@example.com"
+  phone: "+506 0000-0000"
+  linkedin: "https://www.linkedin.com/in/example"
+  github: "https://github.com/example"
+  portfolio: null
+education:
+  - education_id: "edu_tec"
+    institution: "TEC"
+    program: "B.S. in Electrical Engineering"
+    location: "Cartago, Costa Rica"
+    start_date: "2021"
+    expected_end_date: "2026"
+    status: "in_progress"
+    evidence_refs:
+      - "transcript:fictional"
+projects:
+  - project_id: "proj_signal_dashboard"
+    name: "Signal Quality Dashboard"
+    context: "academic"
+    team_context: "Team project with documented individual contribution to analysis and dashboard design."
+    bullets:
+      - "Built a dashboard that made lab signal quality easier to review by cleaning measurement data and summarizing quality metrics with Python."
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+experience:
+  - experience_id: "exp_lab_assistant"
+    organization: "University Electronics Lab"
+    role: "Lab Assistant"
+    location: "Cartago, Costa Rica"
+    start_date: "2024"
+    end_date: "2024"
+    depth: "reduced"
+    bullets: []
+    evidence_refs:
+      - "reference:fictional_lab"
+skill_groups:
+  - category: "programming"
+    skills:
+      - "Python"
+  - category: "analysis"
+    skills:
+      - "Data analysis"
+languages:
+  - name: "Spanish"
+    level: "Native"
+  - name: "English"
+    level: "B2"
+source_plan_warnings: []

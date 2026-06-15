@@ -1,0 +1,43 @@
+status: reference_only
+note: "The current Harvard template owns rendering. Keep this policy synchronized with templates/latex/harvard_cv.tex until template generation from policy is implemented."
+
+page:
+  size: letterpaper
+  margins:
+    top: "0.48in"
+    bottom: "0.34in"
+    left: "0.58in"
+    right: "0.58in"
+
+typography:
+  body_font_size: "9.04pt"
+  body_line_height: "10.35pt"
+  name_font_size: "17.8pt"
+  name_line_height: "19.4pt"
+  section_font_size: "11.7pt"
+  section_line_height: "12.7pt"
+
+colors:
+  body: "000000"
+  textgray: "000000"
+  rulegray: "9CA3AF"
+
+spacing:
+  header_after_name: "0.15em"
+  before_section: "0.62em"
+  after_section_title: "0.14em"
+  after_section_rule: "0.34em"
+  before_role_entry: "0.08em"
+  after_role_entry: "-0.16em"
+  between_education_entries: "0.10cm"
+  before_projects_section: "0.50cm"
+  project_context_before: "0.14em"
+  project_title_after: "-0.18em"
+
+lists:
+  leftmargin: "1.32em"
+  rightmargin: "0.20em"
+  itemsep: "0.02em"
+  topsep: "0.04em"
+  parsep: "0pt"
+  partopsep: "0pt"

@@ -1,0 +1,14 @@
+draft_bullets:
+  - source_id: "proj_signal_dashboard"
+    target_section: "projects"
+    text: "Built a dashboard that made lab signal quality easier to review by cleaning measurement data and summarizing quality metrics with Python."
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    used_claims:
+      - "Built a dashboard to summarize signal quality metrics for lab measurements."
+      - "Used Python to clean measurement data and create plots for technical review."
+    used_tools:
+      - "Python"
+    needs_review: false
+    review_notes: []
+    language: "en"

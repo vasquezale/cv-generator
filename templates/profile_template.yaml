@@ -1,0 +1,48 @@
+# Candidate profile pack template.
+# Copy this file into data/private/<candidate_slug>/profile.yaml and fill it with real evidence.
+
+candidate:
+  full_name: "Your Name"
+  location: "City, Country"
+  email: "your.email@example.com"
+  phone: "+000 0000-0000"
+  linkedin: null
+  linkedin_label: null
+  github: null
+  github_label: null
+  portfolio: null
+  portfolio_label: null
+
+preferences:
+  # This is candidate-specific. The engine validates against this order.
+  section_order:
+    - education
+    - projects
+    - experience
+    - skills
+    - languages
+  template_style: harvard
+  default_language: en
+  allow_two_pages: true
+  max_pages: 2
+  include_summary_by_default: false
+  include_target_role_by_default: false
+  skills_layout: grouped
+
+education:
+  - id: edu_main
+    institution: "Institution Name"
+    program: "Program Name"
+    location: "City, Country"
+    start_date: "YYYY"
+    expected_end_date: "YYYY or null"
+    status: "in_progress | completed"
+    evidence_refs:
+      - "transcript:local_or_private_reference"
+
+experience: []
+projects: []
+skills: []
+languages:
+  - name: "Language"
+    level: "Native | A1 | A2 | B1 | B2 | C1 | C2"

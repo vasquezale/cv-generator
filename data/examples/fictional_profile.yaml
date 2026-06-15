@@ -1,0 +1,101 @@
+candidate:
+  full_name: "Jordan Rivera"
+  location: "San Jose, Costa Rica"
+  email: "jordan@example.com"
+  phone: "+506 0000-0000"
+  linkedin: "https://www.linkedin.com/in/example"
+  github: "https://github.com/example"
+  portfolio: null
+
+preferences:
+  section_order:
+    - education
+    - projects
+    - experience
+    - skills
+    - languages
+  template_style: harvard
+  default_language: en
+  allow_two_pages: true
+  include_summary_by_default: false
+  include_target_role_by_default: false
+
+education:
+  - id: edu_tec
+    institution: "TEC"
+    program: "B.S. in Electrical Engineering"
+    location: "Cartago, Costa Rica"
+    start_date: "2021"
+    expected_end_date: "2026"
+    status: "in_progress"
+    evidence_refs:
+      - "transcript:fictional"
+
+experience:
+  - id: exp_lab_assistant
+    organization: "University Electronics Lab"
+    role: "Lab Assistant"
+    location: "Cartago, Costa Rica"
+    start_date: "2024"
+    end_date: "2024"
+    bullets_source:
+      - "Supported lab measurements and documentation for undergraduate electronics courses."
+    relevant_tracks:
+      - electronics_hardware
+      - engineering_support
+    evidence_refs:
+      - "reference:fictional_lab"
+
+projects:
+  - id: proj_signal_dashboard
+    name: "Signal Quality Dashboard"
+    context: academic
+    team_context: "Team project with documented individual contribution to analysis and dashboard design."
+    allowed_claims:
+      - "Built a dashboard to summarize signal quality metrics for lab measurements."
+      - "Used Python to clean measurement data and create plots for technical review."
+    forbidden_claims:
+      - "Deployed a production monitoring platform."
+      - "Owned the full project individually."
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    relevant_tracks:
+      - data_analytics
+      - electronics_hardware
+    skills_used:
+      - python
+      - data_analysis
+      - dashboarding
+      - pandas
+
+skills:
+  - id: python
+    name: "Python"
+    category: "programming"
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    display_policy: if_relevant
+  - id: data_analysis
+    name: "Data analysis"
+    category: "analysis"
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    display_policy: if_relevant
+  - id: dashboarding
+    name: "Dashboarding"
+    category: "reporting"
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    display_policy: contextual
+  - id: pandas
+    name: "pandas"
+    category: "library"
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    display_policy: contextual
+
+languages:
+  - name: "Spanish"
+    level: "Native"
+  - name: "English"
+    level: "B2"

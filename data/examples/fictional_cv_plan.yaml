@@ -1,0 +1,60 @@
+company: "Fictional Analytics CR"
+role_title: "Data Analytics Intern"
+selected_track: "data_analytics"
+target_language: "en"
+template_style: "harvard"
+section_order:
+  - education
+  - projects
+  - experience
+  - skills
+  - languages
+include_summary: false
+include_target_role: false
+selected_projects:
+  - project_id: "proj_signal_dashboard"
+    reason: "The role asks for reporting and data analysis, and this project shows applied measurement-data analysis."
+    jd_alignment:
+      - "reporting"
+      - "data analysis"
+    risk_notes: []
+omitted_projects: []
+included_experience:
+  - experience_id: "exp_lab_assistant"
+    depth: "reduced"
+    reason: "Useful as technical support context, but the project evidence is stronger for analytics."
+included_skills:
+  - skill_id: "python"
+    reason: "core_track_skill"
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+  - skill_id: "data_analysis"
+    reason: "required_by_jd"
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+blocked_skills:
+  - skill_name: "pandas"
+    reason: "not_justified_for_role"
+bullet_specs:
+  - target_section: "projects"
+    source_id: "proj_signal_dashboard"
+    action: "Built"
+    recruiter_value: "a dashboard that made lab signal quality easier to review"
+    technical_detail: "cleaned measurement data and summarized quality metrics"
+    tools_or_methods:
+      - "Python"
+    validation_or_result: "reviewed plots and summary metrics against lab measurements"
+    source_claims:
+      - "Built a dashboard to summarize signal quality metrics for lab measurements."
+      - "Used Python to clean measurement data and create plots for technical review."
+    recruiter_context: "Signal Quality Dashboard should show fit for reporting and data analysis."
+    technical_context: "Use project evidence around reporting and data analysis; profile skills used include Python and dashboarding."
+    quality_notes:
+      - "Open with recruiter-readable value, then include technical detail."
+      - "Do not claim production deployment or sole ownership."
+    evidence_refs:
+      - "repo:fictional_signal_dashboard"
+    inflation_risk: "low"
+    notes_for_writer: "Keep the bullet readable for recruiters; include contextual libraries only when the role justifies them."
+human_review_required: false
+warnings: []

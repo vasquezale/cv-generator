@@ -1,0 +1,8 @@
+skill_aliases:
+  dashboard reporting:
+    - dashboarding
+  data cleaning:
+    - data_analysis
+  reporting:
+    - dashboarding
+    - data_analysis

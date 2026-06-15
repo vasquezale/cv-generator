@@ -1,0 +1,84 @@
+source:
+  source_type: pdf
+  source_path: "data/private/<package>/job_description.pdf"
+  original_filename: "job_description.pdf"
+  file_sha256: "replace_with_sha256_from_extract_jd"
+  extracted_text: "Example JD text. Replace this with extracted job-description text before use."
+  page_count: 1
+  extracted_at_utc: "2026-06-14T00:00:00Z"
+  extraction_warnings: []
+
+job:
+  company: "Example Company"
+  role_title: "Example Internship"
+  url: null
+  location: "Costa Rica"
+  modality: "unknown"
+  country_context: "Costa Rica"
+
+classification:
+  seniority: "internship"
+  suggested_track: "target_track"
+  confidence: 0.8
+
+requirements:
+  must_have_skills:
+    - "Python"
+  nice_to_have_skills:
+    - "documentation"
+  responsibilities:
+    - "Build and explain technical project artifacts."
+  tools_explicitly_mentioned:
+    - "Python"
+  education_requirements:
+    - "Active university student"
+  language_requirements:
+    - "English"
+  location_constraints:
+    - "Costa Rica"
+
+fit_signals:
+  strong_matches:
+    - "Candidate has evidence-backed Python project work."
+  partial_matches:
+    - "Candidate has project evidence but limited professional experience."
+  gaps:
+    - "No production deployment claim should be made."
+  red_flags: []
+
+source_spans:
+  - field: "requirements.must_have_skills"
+    quote: "Python"
+    source: "job_description"
+    item: "Python"
+    inference: false
+  - field: "requirements.nice_to_have_skills"
+    quote: "documentation"
+    source: "job_description"
+    item: "documentation"
+    inference: false
+  - field: "requirements.responsibilities"
+    quote: "Build and explain technical project artifacts."
+    source: "job_description"
+    item: "Build and explain technical project artifacts."
+    inference: false
+  - field: "requirements.tools_explicitly_mentioned"
+    quote: "Python"
+    source: "job_description"
+    item: "Python"
+    inference: false
+  - field: "requirements.education_requirements"
+    quote: "Active university student"
+    source: "job_description"
+    item: "Active university student"
+    inference: false
+  - field: "requirements.language_requirements"
+    quote: "English"
+    source: "job_description"
+    item: "English"
+    inference: false
+  - field: "requirements.location_constraints"
+    quote: "Costa Rica"
+    source: "job_description"
+    item: "Costa Rica"
+    inference: false

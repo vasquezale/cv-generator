@@ -1,0 +1,23 @@
+principles:
+  - Bold only role-relevant keywords.
+  - Bold must come from job alignment, track alignment, or project evidence.
+  - Do not bold every tool or whole sentences.
+  - Do not use bold to compensate for weak evidence.
+
+allowed_sources:
+  - jd_required_skill
+  - jd_preferred_skill
+  - selected_track_core
+  - project_core_evidence
+  - validation_concept_relevant_to_role
+
+limits:
+  max_bold_terms_per_bullet: 2
+  avoid_full_sentence_bold: true
+  avoid_bolding_contextual_skills_unless_justified: true
+
+default_blocked_bold_terms:
+  - hardworking
+  - passionate
+  - team player
+  - fast learner

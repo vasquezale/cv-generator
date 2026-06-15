@@ -1,0 +1,14 @@
+source_type: text
+source_path: demo/fictional_jd.md
+original_filename: fictional_jd.md
+file_sha256: null
+extracted_text: |
+  Fictional Analytics CR is hiring a Data Analytics Intern in San Jose, Costa Rica.
+  The role requires Python, SQL, and dashboard reporting.
+  Experience with Power BI is preferred.
+  Responsibilities include cleaning datasets, building recurring reports, and communicating findings to non-technical stakeholders.
+  Candidates should be enrolled in Electrical Engineering, Computer Engineering, Data Science, or a related program.
+  English proficiency is required.
+page_count: null
+extracted_at_utc: "2026-06-14T00:00:00+00:00"
+extraction_warnings: []

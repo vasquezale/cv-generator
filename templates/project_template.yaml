@@ -1,0 +1,30 @@
+# Project evidence template.
+# Copy this file into data/private/<candidate_slug>/projects/<project_id>.yaml.
+
+id: project_id
+name: "Project Name"
+context: "academic" # academic | personal | professional | portfolio
+team_context: null
+
+allowed_claims:
+  - "Specific claim that is safe to use in CVs."
+
+forbidden_claims:
+  - "Claim that would overstate ownership, impact, deployment, or validation."
+
+evidence_refs:
+  - "repo:private_or_public_reference"
+  - "doc:private_or_public_reference"
+
+relevant_tracks:
+  - data_analytics
+  - applied_ml
+
+skills_used:
+  - python
+  - data_analysis
+
+notes_for_agent:
+  - "Explain what the candidate can defend in an interview."
+  - "Mark unclear ownership instead of guessing."
+

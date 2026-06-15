@@ -1,0 +1,34 @@
+skill_groups:
+  core_profile:
+    description: Broadly defensible skills that may appear when relevant to the role.
+  track_relevant:
+    description: Skills relevant depending on the selected role track.
+  jd_requested:
+    description: Skills explicitly requested by the job description.
+  project_specific:
+    description: Skills used in projects but not necessarily worth listing in Skills.
+  contextual:
+    description: Tools and libraries that should appear in Skills only when requested or justified.
+
+contextual_skills:
+  - pandas
+  - NumPy
+  - scikit-learn
+  - YOLO
+  - OpenCV
+  - matplotlib
+  - seaborn
+
+inclusion_rules:
+  - id: requested_by_jd
+    description: Include if the JD explicitly requests it and ProfileData has evidence.
+  - id: central_to_selected_project
+    description: Include if central to a selected project and directly useful for the target role.
+  - id: core_track_skill
+    description: Include if it is a core skill for the selected track and supported by evidence.
+
+override_rules:
+  include_if_jd_required: true
+  include_if_jd_preferred_and_evidenced: true
+  include_if_core_project_evidence: true
+  contextual_skills_are_not_forbidden: true

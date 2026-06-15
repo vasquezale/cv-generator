@@ -1,0 +1,17 @@
+draft_bullets:
+  - bullet_id: "project_main"
+    source_id: "proj_relevant_project"
+    target_section: "projects"
+    text: "Built a documented technical project artifact using Python, technical documentation, and validation checks while keeping claims tied to evidence."
+    evidence_refs:
+      - "repo:project_repository_or_private_reference"
+    used_claims:
+      - "Built a documented project artifact that solved a specific problem using supported tools."
+      - "Validated or reviewed the project output using a defensible method."
+    used_tools:
+      - "Python"
+      - "Technical documentation"
+      - "Testing and validation"
+    needs_review: false
+    review_notes: []
+    language: en

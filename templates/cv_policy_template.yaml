@@ -1,0 +1,26 @@
+# Candidate-specific CV policy template.
+
+section_order:
+  - education
+  - projects
+  - experience
+  - skills
+  - languages
+
+template_style: harvard
+allow_two_pages: true
+include_summary_by_default: false
+include_target_role_by_default: false
+
+hard_rules:
+  match_profile_section_order: true
+  block_generic_summary: true
+  block_visible_target_role: true
+  require_evidence_for_major_claims: true
+  block_forbidden_project_claims: true
+  block_unsupported_skills: true
+
+style_preferences:
+  recruiter_manager_balance: true
+  avoid_keyword_stuffing: true
+  include_contextual_libraries_only_when_justified: true

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cv-generator"
+version = "0.1.0"
+description = "Controlled CV generation and validation workflow."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "PyMuPDF>=1.24",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+cvgen = "cv_generator.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pylint>=3.2",
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+testpaths = ["tests"]
+
+[tool.pylint.main]
+py-version = "3.11"
+source-roots = ["src"]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.messages_control]
+disable = [
+  "missing-function-docstring",
+  "missing-class-docstring",
+  "too-few-public-methods",
+]

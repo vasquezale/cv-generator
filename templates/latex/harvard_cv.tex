@@ -1,0 +1,68 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[top=0.48in,bottom=0.34in,left=0.58in,right=0.58in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setstretch{1.0}
+\renewcommand{\labelitemi}{\textbullet}
+
+\definecolor{body}{HTML}{000000}
+\definecolor{textgray}{HTML}{000000}
+\definecolor{rulegray}{HTML}{9CA3AF}
+
+\newcommand{\cvname}[1]{{\fontsize{17.8}{19.4}\selectfont\bfseries\color{body} #1}}
+\newcommand{\cvcontact}[1]{{\small\color{textgray} #1}}
+\newcommand{\sectionline}[1]{
+  \vspace{0.62em}
+  {\fontsize{11.7}{12.7}\selectfont\bfseries\color{body} #1}\par
+  \vspace{0.14em}
+  {\color{rulegray}\hrule height 0.70pt}
+  \vspace{0.34em}
+}
+\newcommand{\roleentry}[4]{
+  \vspace{0.08em}
+  {\bfseries\color{body} #1}\hfill{\small\color{textgray} #3}\par
+  {\itshape\small\color{textgray} #2}\hfill{\small\color{textgray} #4}\par
+  \vspace{-0.16em}
+}
+\newcommand{\projectcontext}[1]{
+  \vspace{0.14em}
+  {\small\color{textgray} #1}\par
+}
+\newcommand{\projecttitle}[2]{
+  {\bfseries\color{body} #1} {\small\color{textgray} | \itshape #2}\par
+  \vspace{-0.18em}
+}
+\newenvironment{tightitemize}{
+  \begin{itemize}
+  \setlength{\leftmargin}{1.32em}
+  \setlength{\rightmargin}{0.20em}
+  \setlength{\itemsep}{0.02em}
+  \setlength{\topsep}{0.04em}
+  \setlength{\parsep}{0pt}
+  \setlength{\partopsep}{0pt}
+}{\end{itemize}}
+
+\begin{document}
+\fontsize{9.04}{10.35}\selectfont
+\color{body}
+\raggedright
+
+\begin{center}
+\cvname{<<CANDIDATE_NAME>>}
+
+\vspace{0.15em}
+\cvcontact{<<CONTACT_LINE_1>>}\\
+\cvcontact{<<CONTACT_LINE_2>>}\\
+\end{center}
+
+<<SECTIONS>>
+
+\end{document}

@@ -1,0 +1,29 @@
+# Candidate-specific skills policy template.
+
+contextual_skills:
+  - pandas
+  - NumPy
+  - scikit-learn
+  - YOLO
+  - OpenCV
+  - matplotlib
+  - seaborn
+
+inclusion_rules:
+  - id: requested_by_jd
+    description: Include if the JD explicitly requests it and profile evidence exists.
+  - id: central_to_selected_project
+    description: Include if central to a selected project and directly useful for the role.
+  - id: core_track_skill
+    description: Include if it is a core skill for the selected track and supported by evidence.
+
+candidate_overrides:
+  always_show: []
+  include_if_justified: []
+  blocked: []
+
+override_rules:
+  include_if_jd_required: true
+  include_if_jd_preferred_and_evidenced: true
+  include_if_core_project_evidence: true
+  contextual_skills_are_not_forbidden: true
